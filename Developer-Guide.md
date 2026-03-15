@@ -93,3 +93,43 @@ For tenant subdomains, configure wildcard DNS:
 ## Environment
 
 No environment variables required. All config is loaded from `public/` at runtime via `fetch()`.
+
+## Deployment (Vercel)
+
+vercel.json is pre-configured for SPA routing. Push to main → Vercel auto-deploys.
+
+For tenant subdomains, configure wildcard DNS:
+*.yourdomain.com → Vercel project
+
+## CSS Token System
+
+All design values live in src/tokens.css as CSS custom properties. To change the default theme, edit the :root block. Tenant themes override these at runtime via `applyTenantTheme()` in `src/themeLoader.ts`.
+
+Critical: @import './tokens.css' must be line 1 of src/index.css — before all @tailwind directives.
+
+## TypeScript Interfaces
+
+All types are in `src/types.ts`. Key interfaces:
+
+  - TenantBranding — full tenant config shape
+  - TenantThresholds — score cutoff values
+  - TenantTheme — runtime CSS overrides
+  - TenantContent — homepage copy
+  - Criterion — a single scoring question
+  - Result — a scored category definition
+  - Workflow — a workflow entry
+  - Answers — Record<workflowId, Record<criterionId, 1|3|5>>
+
+## Adding a New Criterion
+
+  1. Add to CRITERIA array in src/data.ts with a new unique id
+  2. Add hints for every workflow in public/workflows.json under context.{wfId}.hints.{newId}
+  3. Update DEFAULT_THRESHOLDS in src/logic.ts if scoring range changes
+  4. Update any tenant JSON files accordingly
+
+## File Conventions
+
+  - Tenant slugs: lowercase, hyphen-separated (e.g. acme-corp)
+  - Criterion IDs: sequential integers starting at 1
+  - Workflow IDs: sequential integers starting at 1
+  - All colors: CSS custom properties via var(--color-*) — no hardcoded hex values in components
