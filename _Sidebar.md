@@ -2,7 +2,7 @@
 
 **Getting Started**
   - [[Home]]
-  - [[Project Overview]]
+  - [[Overview]]
 **Configuration**
   - [[Tenant Configuration]]
   - [[Customizing Per Company]]
