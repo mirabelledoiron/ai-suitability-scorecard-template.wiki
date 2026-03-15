@@ -6,7 +6,7 @@ A multi-tenant, white-label web tool that helps organizations evaluate whether i
 
 - [Project Overview](#) — Framework, scoring, architecture
 - [Tenant Configuration](#) — Full JSON config reference
-- [Customizing Per Team or Company](#) — Step-by-step setup guide
+- [Customizing Per Company](#) — Step-by-step setup guide
 - [Developer Guide](#) — Setup, commands, extending the codebase
 
 ---
