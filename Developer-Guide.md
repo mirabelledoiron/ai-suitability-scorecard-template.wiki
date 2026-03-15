@@ -1,4 +1,5 @@
 ## Setup
+
 ```bash
 git clone https://github.com/mirabelledoiron/ai-suitability-scorecard-template.git
 cd ai-suitability-scorecard-template
@@ -11,6 +12,7 @@ Open → http://localhost:5173
 ---
 
 ## Key Commands
+
 ```bash
 npm run dev                        # local dev server with HMR
 npm run build                      # production build -> dist/
@@ -22,6 +24,7 @@ npx shadcn@latest add [component]  # add a shadcn/ui component
 ---
 
 ## Adding a shadcn Component
+
 ```bash
 npx shadcn@latest add card
 npx shadcn@latest add input
@@ -32,11 +35,29 @@ Components are written to `src/components/ui/`.
 
 ---
 
+## Environment
+
+No environment variables required. All config is loaded from `public/` at runtime via `fetch()`.
+
+---
+
+## Deployment (Vercel)
+
+`vercel.json` is pre-configured for SPA routing. Push to `main` and Vercel auto-deploys.
+
+For tenant subdomains, configure wildcard DNS:
+
+```bash
+*.yourdomain.com -> Vercel project
+```
+
+---
+
 ## CSS Token System
 
 All design values live in `src/tokens.css` as CSS custom properties. To change the default theme, edit the `:root` block. Tenant themes override these at runtime via `applyTenantTheme()` in `src/themeLoader.ts`.
 
-> **Important:** `@import './tokens.css'` must be line 1 of `src/index.css` — before all `@tailwind` directives. Moving it will break all styles.
+**Critical:** `@import './tokens.css'` must be line 1 of `src/index.css` — before all `@tailwind` directives. Moving it will break all styles.
 
 ---
 
@@ -72,20 +93,3 @@ All types are in `src/types.ts`. Key interfaces:
 - Criterion IDs: sequential integers starting at `1`
 - Workflow IDs: sequential integers starting at `1`
 - All colors: CSS custom properties via `var(--color-*)` — no hardcoded hex values in components
-
----
-
-## Deployment (Vercel)
-
-`vercel.json` is pre-configured for SPA routing. Push to `main` and Vercel auto-deploys.
-
-For tenant subdomains, configure wildcard DNS:
-```
-*.yourdomain.com -> Vercel project
-```
-
----
-
-## Environment
-
-No environment variables required. All config is loaded from `public/` at runtime via `fetch()`.
