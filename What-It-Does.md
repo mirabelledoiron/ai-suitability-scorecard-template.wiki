@@ -1,7 +1,6 @@
-<h2>What It Does</h2>
-<p>Organizations use this tool to run a structured Discovery Pre-Flight before investing in AI for any workflow. It asks 8 questions across 4 quadrants and returns one of four scored recommendations.</p>
-<hr>
-<h2>The 4-Quadrant Framework</h2>
+Organizations use this tool to run a structured Discovery Pre-Flight before investing in AI for any workflow. It asks 8 questions across 4 quadrants and returns one of four scored recommendations.
+
+## The 4-Quadrant Framework
 
 Quadrant | Criterion IDs | Questions
 -- | -- | --
@@ -11,10 +10,12 @@ Grounding | 5, 6 | Is there a documented source of truth? How consistent is the 
 Human Loop | 7, 8 | Is a human available to review? How would you detect an error?
 
 
-<p>Thresholds are configurable per tenant.</p>
-<hr>
-<h2>Architecture</h2>
-<pre><code>public/
+## Thresholds are configurable per tenant.
+
+### Architecture
+
+```bash
+public/
   workflows.json              &lt;- default config (15 workflows, no branding)
   tenants/{slug}.json         &lt;- per-tenant overrides
 
@@ -39,14 +40,5 @@ src/
       navigation-menu.tsx     &lt;- Radix NavigationMenu (vertical sidebar)
   lib/
     utils.ts                  &lt;- shadcn cn() helper
-</code></pre>
-<hr>
-<h2>Design System</h2>
-<ul>
-<li><strong>Palette:</strong> <code>#F2F2F2</code> light bg · <code>#4A4A4A</code> dark bg/sidebar · <code>#CBCBCB</code> mid grey · <code>#6D8196</code> brand blue</li>
-<li>All values are CSS custom properties in <code>src/tokens.css</code></li>
-<li>Light/dark mode via <code>[data-theme]</code> attribute + <code>prefers-color-scheme</code> media query</li>
-<li>Runtime tenant theming via <code>applyTenantTheme()</code> — injects CSS vars on <code>document.documentElement</code></li>
-<li>All color pairs verified WCAG 2.1 AA compliant (4.5:1 minimum contrast ratio)</li>
-</ul>
-<!-- notionvc: 5ed512d2-f2af-43f8-88d1-0ddcc4d863d6 -->
+```
+
